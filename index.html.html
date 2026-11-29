@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cartes Mémoire : Français → Kabyle</title>
+
+  <!-- Configuration PWA iOS & Android -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kabyle B1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f8fafc" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="faviconIcon" rel="icon" type="image/png" href="" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES & DESIGN TOKENS (100% autonome, zéro dépendance externe)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-200: #fde68a;
+      --amber-300: #fcd34d;
+      --amber-400: #fbbf24;
+      --amber-500: #f59e0b;
+      --amber-600: #d97706;
+      --amber-700: #b45309;
+      --amber-800: #92400e;
+      --orange-600: #ea580c;
+
+      --emerald-50: #ecfdf5;
+      --emerald-200: #a7f3d0;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+
+      --rose-50: #fff1f2;
+      --rose-200: #fecdd3;
+      --rose-600: #e11d48;
+      --rose-700: #be123c;
+
+      --nav-height: 68px;
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 12px) + 12px);
+    }
+
+    button, select, input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. EN-TÊTE & BARRE DE PROGRESSION
+       ========================================================================== */
+    .app-header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 2.45rem;
+      height: 2.45rem;
+      border-radius: 0.75rem;
+      background: linear-gradient(135deg, var(--amber-500), var(--orange-600));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      color: var(--amber-600);
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .btn-direction {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.75rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background-color: var(--amber-50);
+      color: var(--amber-800);
+      border: 1px solid var(--amber-200);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-direction:active {
+      transform: scale(0.96);
+    }
+
+    .btn-direction svg {
+      width: 0.95rem;
+      height: 0.95rem;
+      color: var(--amber-600);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 0.35rem;
+      background-color: var(--bg-muted);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber-500), var(--emerald-500));
+      transition: width 0.4s ease;
+    }
+
+    /* ==========================================================================
+       3. CONTENEUR PRINCIPAL & VUES
+       ========================================================================== */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .view-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       4. TABLEAU DE BORD, FILTRES & RECHERCHE
+       ========================================================================== */
+    .stats-bar {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 1rem;
+      padding: 0.75rem 0.9rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .stats-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .stats-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.2rem;
+    }
+
+    .stat-num {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .stat-num.emerald { color: var(--emerald-600); }
+    .stat-num.amber { color: var(--amber-600); }
+
+    .stat-total {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 1.6rem;
+      background-color: var(--border-light);
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 210px;
+    }
+
+    .select-category {
+      padding: 0.48rem 0.6rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--amber-50);
+      color: var(--amber-800);
+      border: 1px solid var(--amber-200);
+      outline: none;
+      max-width: 175px;
+      width: 100%;
+    }
+
+    .select-session {
+      padding: 0.48rem 0.5rem;
+      border-radius: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background-color: var(--bg-muted);
+      color: #334155;
+      border: 1px solid var(--border-light);
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    .btn-control {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.48rem 0.65rem;
+      border-radius: 0.75rem;
+      background-color: var(--bg-muted);
+      color: #334155;
+      border: 1px solid var(--border-light);
+      flex-shrink: 0;
+    }
+
+    .btn-control:active {
+      background-color: var(--border-light);
+      transform: scale(0.97);
+    }
+
+    .btn-control svg {
+      width: 0.95rem;
+      height: 0.95rem;
+    }
+
+    .search-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.5rem 2.1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-page);
+      font-size: 0.8rem;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--amber-400);
+      background-color: var(--bg-card);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.7rem;
+      width: 0.95rem;
+      height: 0.95rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 0.55rem;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 9999px;
+      background-color: var(--border-light);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fav-mode-banner {
+      background-color: var(--amber-100);
+      border: 1px solid var(--amber-300);
+      color: var(--amber-800);
+      border-radius: 0.85rem;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .btn-exit-fav {
+      background-color: var(--amber-600);
+      color: #ffffff;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.55rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       5. CARTE MÉMOIRE 3D + ÉTOILE FAVORI
+       ========================================================================== */
+    .card-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.15rem 0;
+    }
+
+    .card-stage {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .flashcard-container {
+      perspective: 1200px;
+      width: 100%;
+      height: 265px;
+      cursor: pointer;
+      user-select: none;
+      outline: none;
+    }
+
+    @media (min-width: 640px) {
+      .flashcard-container {
+        height: 310px;
+      }
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.52s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+      padding: 1.15rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-front {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-light);
+    }
+
+    .flashcard-container:hover .card-front {
+      border-color: var(--amber-400);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #ffffff;
+      border: 2px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+
+    .card-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .badge-lang-front {
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: var(--bg-muted);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .badge-cat {
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background-color: var(--amber-50);
+      color: var(--amber-800);
+      border: 1px solid var(--amber-200);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge-lang-back {
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background-color: rgba(245, 158, 11, 0.2);
+      color: var(--amber-300);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      flex-shrink: 0;
+    }
+
+    .back-reminder {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-star-card {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .card-front .btn-star-card {
+      background-color: var(--bg-muted);
+      color: var(--text-muted);
+    }
+
+    .card-front .btn-star-card.is-fav {
+      background-color: var(--amber-100);
+      color: var(--amber-500);
+    }
+
+    .card-back .btn-star-card {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+    }
+
+    .card-back .btn-star-card.is-fav {
+      background-color: rgba(245, 158, 11, 0.25);
+      color: var(--amber-400);
+    }
+
+    .btn-star-card:active {
+      transform: scale(1.22);
+    }
+
+    .card-center {
+      text-align: center;
+      margin: auto 0;
+      padding: 0 0.5rem;
+    }
+
+    .word-front {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      word-break: break-word;
+    }
+
+    .word-back {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--amber-300);
+      letter-spacing: -0.01em;
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .word-front, .word-back {
+        font-size: 2.4rem;
+      }
+    }
+
+    .card-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .card-hint svg {
+      width: 0.9rem;
+      height: 0.9rem;
+      color: var(--amber-500);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. BOUTONS D'AUTO-ÉVALUATION
+       ========================================================================== */
+    .action-area {
+      margin-top: 1rem;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .btn-flip-main {
+      width: 100%;
+      padding: 0.95rem 1.5rem;
+      border-radius: 1rem;
+      background-color: var(--amber-600);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-flip-main:active {
+      background-color: var(--amber-700);
+      transform: scale(0.98);
+    }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+
+    .rating-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 0.35rem;
+      border-radius: 1rem;
+      border: 2px solid transparent;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    .rating-btn:active {
+      transform: scale(0.96);
+    }
+
+    .rating-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .rating-sub {
+      font-size: 0.66rem;
+      opacity: 0.85;
+      margin-top: 0.12rem;
+      font-weight: 600;
+    }
+
+    .rating-again {
+      background-color: var(--rose-50);
+      color: var(--rose-700);
+      border-color: var(--rose-200);
+    }
+    .rating-again:active {
+      background-color: var(--rose-600);
+      color: #ffffff;
+    }
+
+    .rating-hard {
+      background-color: var(--amber-50);
+      color: var(--amber-800);
+      border-color: var(--amber-200);
+    }
+    .rating-hard:active {
+      background-color: var(--amber-500);
+      color: #ffffff;
+    }
+
+    .rating-good {
+      background-color: var(--emerald-50);
+      color: var(--emerald-700);
+      border-color: var(--emerald-200);
+    }
+    .rating-good:active {
+      background-color: var(--emerald-600);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       7. ÉCRAN DE FIN DE SESSION
+       ========================================================================== */
+    .completed-card {
+      width: 100%;
+      max-width: 540px;
+      background-color: var(--bg-card);
+      border: 2px solid var(--emerald-200);
+      border-radius: 1.5rem;
+      padding: 1.85rem 1.35rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .completed-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      border-radius: 1rem;
+      background-color: #d1fae5;
+      color: var(--emerald-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.9rem auto;
+    }
+
+    .completed-icon svg {
+      width: 1.85rem;
+      height: 1.85rem;
+    }
+
+    .completed-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+
+    .completed-text {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.35rem;
+    }
+
+    .completed-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .btn-emerald {
+      padding: 0.72rem 1.15rem;
+      border-radius: 0.85rem;
+      background-color: var(--emerald-600);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .btn-secondary {
+      padding: 0.72rem 1.15rem;
+      border-radius: 0.85rem;
+      background-color: var(--bg-muted);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       8. VUE FAVORIS
+       ========================================================================== */
+    .section-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 1.25rem;
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .badge-count {
+      background-color: var(--amber-100);
+      color: var(--amber-800);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+    }
+
+    .btn-amber-primary {
+      background-color: var(--amber-600);
+      color: #ffffff;
+      padding: 0.6rem 1rem;
+      border-radius: 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-amber-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .fav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .fav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.95rem;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+    }
+
+    .fav-words {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .fav-fr {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .fav-kab {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--amber-700);
+      margin-top: 0.1rem;
+    }
+
+    .fav-cat-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .btn-remove-fav {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.65rem;
+      background-color: var(--rose-50);
+      color: var(--rose-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-secondary);
+    }
+
+    .empty-state-star {
+      font-size: 2.4rem;
+      color: var(--amber-400);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ==========================================================================
+       9. VUE INSTALLER (TUTORIEL VISUEL IPHONE / ANDROID)
+       ========================================================================== */
+    .os-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      background-color: var(--bg-muted);
+      padding: 0.35rem;
+      border-radius: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .os-tab-btn {
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .os-tab-btn.active {
+      background-color: var(--bg-card);
+      color: var(--amber-700);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tuto-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .tuto-step-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 1rem;
+      padding: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .step-illustration {
+      width: 56px;
+      height: 56px;
+      border-radius: 0.9rem;
+      background-color: var(--amber-100);
+      color: var(--amber-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--amber-200);
+    }
+
+    .step-illustration svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--amber-600);
+      letter-spacing: 0.04em;
+    }
+
+    .step-heading {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0.1rem 0 0.2rem 0;
+    }
+
+    .step-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .tuto-tip {
+      margin-top: 0.9rem;
+      background-color: var(--emerald-50);
+      border: 1px solid var(--emerald-200);
+      color: var(--emerald-700);
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       10. VUE INFOS & OPEN SOURCE
+       ========================================================================== */
+    .info-hero {
+      text-align: center;
+      padding: 1rem 0.5rem 0.5rem 0.5rem;
+    }
+
+    .info-logo-large {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 1.15rem;
+      background: linear-gradient(135deg, var(--amber-500), var(--orange-600));
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .creator-pill {
+      display: inline-block;
+      margin-top: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 9999px;
+      background-color: var(--amber-100);
+      color: var(--amber-800);
+      border: 1px solid var(--amber-200);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .info-block {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-github {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 0.9rem;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 0.35rem;
+    }
+
+    .btn-reset-danger {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 0.9rem;
+      background-color: var(--rose-50);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-200);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 0.5rem;
+    }
+
+    /* ==========================================================================
+       11. BARRE DE NAVIGATION FIXE EN BAS (4 ONGLETS)
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-light);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .bottom-nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .nav-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22rem;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      position: relative;
+      transition: color 0.15s ease;
+    }
+
+    .nav-tab svg {
+      width: 1.35rem;
+      height: 1.35rem;
+      transition: transform 0.15s ease;
+    }
+
+    .nav-tab.active {
+      color: var(--amber-600);
+    }
+
+    .nav-tab.active svg {
+      transform: translateY(-1px);
+    }
+
+    .nav-badge-dot {
+      position: absolute;
+      top: 8px;
+      right: calc(50% - 18px);
+      background-color: var(--amber-500);
+      color: #ffffff;
+      font-size: 0.6rem;
+      font-weight: 800;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       12. MODALE DE CONFIRMATION
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 1.5rem;
+      max-width: 360px;
+      width: 100%;
+      padding: 1.4rem;
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .modal-buttons button {
+      flex: 1;
+      padding: 0.65rem;
+      border-radius: 0.8rem;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .btn-danger-solid {
+      background-color: var(--rose-600);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- En-tête supérieur -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">ⵣ</div>
+        <div class="brand-text">
+          <h1 class="brand-title">Cartes Mémoire : <span>Français → Kabyle</span></h1>
+          <p class="brand-subtitle" id="directionLabel">Vocabulaire B1 · Taqbaylit</p>
+        </div>
+      </div>
+
+      <button id="btnToggleDirection" type="button" class="btn-direction" title="Inverser le sens">
+        <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+        </svg>
+        <span id="btnDirectionText">FR → KAB</span>
+      </button>
+    </div>
+
+    <div class="progress-track">
+      <div id="progressBar" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Conteneur principal -->
+  <main class="main-container">
+
+    <!-- ======================================================================
+         ONGLET 1 : FAVORIS (À GAUCHE)
+         ====================================================================== -->
+    <section id="viewFavorites" class="view-panel hidden" aria-label="Mes mots favoris">
+      <div class="section-card">
+        <div class="section-header-row">
+          <h2 class="section-title">
+            <span>★ Mots favoris</span>
+            <span class="badge-count" id="favPageCount">0</span>
+          </h2>
+          <button id="btnStudyFavorites" type="button" class="btn-amber-primary" disabled>
+            <span>Réviser mes favoris</span>
+          </button>
+        </div>
+        <div id="favoritesListContainer" class="fav-list"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 2 : CARTES (ACTIF PAR DÉFAUT)
+         ====================================================================== -->
+    <section id="viewCards" class="view-panel" aria-label="Révision par cartes">
+      <!-- Barre de statistiques, filtres et recherche -->
+      <div class="stats-bar">
+        <div class="stats-top-row">
+          <div class="stats-group">
+            <div class="stat-item">
+              <span class="stat-label">Acquis</span>
+              <div class="stat-value-row">
+                <span class="stat-num emerald" id="statMastered">0</span>
+                <span class="stat-total" id="statTotal">/ 0</span>
+              </div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-label">Session</span>
+              <span class="stat-num amber" id="statRemaining">0</span>
+            </div>
+          </div>
+
+          <div class="controls-group">
+            <select id="categorySelect" class="select-category" aria-label="Choisir une catégorie"></select>
+            <select id="sessionSizeSelect" class="select-session" aria-label="Taille de session">
+              <option value="25">25 cartes</option>
+              <option value="50">50 cartes</option>
+              <option value="all" selected>Tout</option>
+            </select>
+            <button id="btnShuffle" type="button" class="btn-control" title="Mélanger les cartes">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Barre de recherche rapide -->
+        <div class="search-row">
+          <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35" />
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Rechercher un mot en français ou en kabyle..." autocomplete="off" />
+          <button type="button" id="btnClearSearch" class="btn-clear-search hidden" aria-label="Effacer la recherche">✕</button>
+        </div>
+      </div>
+
+      <!-- Bannière si mode révision des favoris actif -->
+      <div id="favModeBanner" class="fav-mode-banner hidden">
+        <span>★ Mode révision : Favoris uniquement</span>
+        <button id="btnExitFavMode" type="button" class="btn-exit-fav">Quitter</button>
+      </div>
+
+      <!-- Zone centrale de la carte 3D -->
+      <div class="card-section">
+        <div id="cardStage" class="card-stage">
+          <div id="flashcardContainer" class="flashcard-container" role="button" tabindex="0" aria-label="Retourner la carte">
+            <div id="cardInner" class="card-inner">
+              <!-- Recto -->
+              <div class="card-face card-front">
+                <div class="card-top-row">
+                  <div class="card-badges-left">
+                    <span id="frontLangBadge" class="badge-lang-front">Français</span>
+                    <span id="frontCategoryBadge" class="badge-cat">Catégorie</span>
+                  </div>
+                  <button type="button" class="btn-star-card" id="btnStarFront" title="Ajouter aux favoris" aria-label="Ajouter aux favoris">☆</button>
+                </div>
+
+                <div class="card-center">
+                  <p id="frontWord" class="word-front">Chargement...</p>
+                </div>
+
+                <div class="card-hint">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                  <span>Appuyez sur la carte pour retourner</span>
+                </div>
+              </div>
+
+              <!-- Verso -->
+              <div class="card-face card-back">
+                <div class="card-top-row">
+                  <div class="card-badges-left">
+                    <span id="backLangBadge" class="badge-lang-back">Kabyle</span>
+                    <span id="backPromptReminder" class="back-reminder">Rappel</span>
+                  </div>
+                  <button type="button" class="btn-star-card" id="btnStarBack" title="Ajouter aux favoris" aria-label="Ajouter aux favoris">☆</button>
+                </div>
+
+                <div class="card-center">
+                  <p id="backWord" class="word-back">...</p>
+                </div>
+
+                <div class="card-hint" style="color: #94a3b8;">
+                  <span>Évaluez votre mémorisation ci-dessous</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boutons d'auto-évaluation -->
+          <div class="action-area">
+            <div id="flipPromptBar">
+              <button id="btnFlipCard" type="button" class="btn-flip-main">
+                Afficher la traduction
+              </button>
+            </div>
+
+            <div id="ratingBar" class="rating-grid hidden">
+              <button type="button" data-rating="again" class="rating-btn rating-again">
+                <span class="rating-title">À revoir</span>
+                <span class="rating-sub">+2 cartes</span>
+              </button>
+              <button type="button" data-rating="hard" class="rating-btn rating-hard">
+                <span class="rating-title">Hésitant</span>
+                <span class="rating-sub">+5 cartes</span>
+              </button>
+              <button type="button" data-rating="good" class="rating-btn rating-good">
+                <span class="rating-title">Acquis</span>
+                <span class="rating-sub">Validé</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Écran de fin de paquet -->
+        <div id="completedScreen" class="completed-card hidden">
+          <div class="completed-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h2 class="completed-title">Félicitations ! Ayuz !</h2>
+          <p class="completed-text" id="completedMessage">
+            Toutes les cartes de cette sélection ont été validées.
+          </p>
+          <div class="completed-actions">
+            <button id="btnPracticeAgainCategory" type="button" class="btn-emerald">
+              Revoir cette sélection
+            </button>
+            <button id="btnSwitchAllCategories" type="button" class="btn-secondary">
+              Toutes les catégories
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 3 : INSTALLER SUR TÉLÉPHONE (TUTORIEL VISUEL)
+         ====================================================================== -->
+    <section id="viewInstall" class="view-panel hidden" aria-label="Tutoriel d'installation">
+      <div class="section-card">
+        <div class="section-header-row">
+          <h2 class="section-title">Installer l'application</h2>
+        </div>
+
+        <div class="os-switcher">
+          <button type="button" id="btnOsIos" class="os-tab-btn active">iPhone (Safari)</button>
+          <button type="button" id="btnOsAndroid" class="os-tab-btn">Android (Chrome)</button>
+        </div>
+
+        <!-- Tutoriel iPhone -->
+        <div id="tutoIos" class="tuto-steps">
+          <div class="tuto-step-card">
+            <div class="step-illustration">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+            </div>
+            <div class="step-content">
+              <span class="step-badge">Étape 1</span>
+              <h3 class="step-heading">Ouvrir le lien dans Safari</h3>
+              <p class="step-desc">Si vous avez reçu le lien sur WhatsApp, appuyez sur l'icône boussole en bas à droite pour l'ouvrir dans <strong>Safari</strong>.</p>
+            </div>
+          </div>
+
+          <div class="tuto-step-card">
+            <div class="step-illustration">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13" />
+              </svg>
+            </div>
+            <div class="step-content">
+              <span class="step-badge">Étape 2</span>
+              <h3 class="step-heading">Appuyer sur « Partager »</h3>
+              <p class="step-desc">En bas de l'écran de Safari, appuyez sur le bouton carré avec une flèche pointant vers le haut.</p>
+            </div>
+          </div>
+
+          <div class="tuto-step-card">
+            <div class="step-illustration">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8M8 12h8" />
+              </svg>
+            </div>
+            <div class="step-content">
+              <span class="step-badge">Étape 3</span>
+              <h3 class="step-heading">« Sur l'écran d'accueil »</h3>
+              <p class="step-desc">Faites défiler le menu vers le bas, choisissez <strong>Sur l'écran d'accueil</strong> puis validez avec <strong>Ajouter</strong> en haut à droite.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tutoriel Android -->
+        <div id="tutoAndroid" class="tuto-steps hidden">
+          <div class="tuto-step-card">
+            <div class="step-illustration">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 9h8.5M9.4 13.5L5.2 6.2M14.6 13.5l-4.2 7.3" />
+              </svg>
+            </div>
+            <div class="step-content">
+              <span class="step-badge">Étape 1</span>
+              <h3 class="step-heading">Ouvrir le lien dans Chrome</h3>
+              <p class="step-desc">Ouvrez l'adresse de l'application dans <strong>Google Chrome</strong> (ou Samsung Internet).</p>
+            </div>
+          </div>
+
+          <div class="tuto-step-card">
+            <div class="step-illustration">
+              <svg fill="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="5" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="12" cy="19" r="2" />
+              </svg>
+            </div>
+            <div class="step-content">
+              <span class="step-badge">Étape 2</span>
+              <h3 class="step-heading">Ouvrir le menu (⋮)</h3>
+              <p class="step-desc">Appuyez sur les <strong>trois petits points</strong> en haut à droite de votre navigateur.</p>
+            </div>
+          </div>
+
+          <div class="tuto-step-card">
+            <div class="step-illustration">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="6" y="2" width="12" height="20" rx="2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v4m0 0l-2-2m2 2l2-2" />
+              </svg>
+            </div>
+            <div class="step-content">
+              <span class="step-badge">Étape 3</span>
+              <h3 class="step-heading">« Ajouter à l'écran d'accueil »</h3>
+              <p class="step-desc">Sélectionnez <strong>Ajouter à l'écran d'accueil</strong> (ou <em>Installer l'application</em>) puis confirmez.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tuto-tip">
+          ✓ Une fois installée sur votre écran d'accueil, l'application dispose de sa propre icône ⵣ, s'ouvre en plein écran et fonctionne même sans connexion internet !
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ONGLET 4 : INFOS & OPEN SOURCE (TOUT À DROITE)
+         ====================================================================== -->
+    <section id="viewInfo" class="view-panel hidden" aria-label="Informations sur l'application">
+      <div class="section-card">
+        <div class="info-hero">
+          <div class="info-logo-large">ⵣ</div>
+          <h2 style="font-size: 1.2rem; font-weight: 800;">Cartes Mémoire : Français → Kabyle</h2>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;" id="infoVersionText">Version 1.0 - Open Source</p>
+          <div class="creator-pill" id="infoCreatorBadge">Créé par Ilyes Gaoua</div>
+        </div>
+
+        <div class="info-block">
+          <p>
+            Cette application rassemble les <strong>~1 000 mots essentiels du niveau B1</strong> traduits du français vers le kabyle (<em>Taqbaylit</em>), organisés par thèmes du quotidien pour faciliter la mémorisation active.
+          </p>
+          <p>
+            <strong>Libre d'accès &amp; Open Source :</strong> Ce projet est entièrement gratuit, sans publicité, sans collecte de données et libre de droit. Son code source est ouvert, modifiable et accessible librement sur GitHub.
+          </p>
+
+          <a id="infoGithubLink" href="https://github.com/ilyesgaoua/Kabyle-francais-B1" target="_blank" rel="noopener noreferrer" class="btn-github">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>Accéder au code source sur GitHub</span>
+          </a>
+
+          <button type="button" id="btnResetProgress" class="btn-reset-danger">
+            Réinitialiser ma progression
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       BARRE DE NAVIGATION FIXE EN BAS (4 ONGLETS)
+       ======================================================================== -->
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <div class="bottom-nav-inner">
+      <!-- 1. Favoris -->
+      <button type="button" class="nav-tab" data-tab="favorites" id="tabBtnFavorites">
+        <span class="nav-badge-dot hidden" id="navFavBadge">0</span>
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+        </svg>
+        <span>Favoris</span>
+      </button>
+
+      <!-- 2. Cartes -->
+      <button type="button" class="nav-tab active" data-tab="cards" id="tabBtnCards">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5" />
+        </svg>
+        <span>Cartes</span>
+      </button>
+
+      <!-- 3. Installer -->
+      <button type="button" class="nav-tab" data-tab="install" id="tabBtnInstall">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="6" y="2" width="12" height="20" rx="2.5" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m0 0l-2.5-2.5M12 15l2.5-2.5" />
+        </svg>
+        <span>Installer</span>
+      </button>
+
+      <!-- 4. Infos -->
+      <button type="button" class="nav-tab" data-tab="info" id="tabBtnInfo">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 11v5M12 8h.01" />
+        </svg>
+        <span>Infos</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modale de confirmation de réinitialisation -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 class="modal-title">Réinitialiser la progression ?</h3>
+      <p class="modal-desc">
+        Tous vos mots marqués comme « Acquis » repasseront à réviser (vos favoris seront conservés).
+      </p>
+      <div class="modal-buttons">
+        <button id="btnCancelReset" type="button" class="btn-secondary">Annuler</button>
+        <button id="btnConfirmReset" type="button" class="btn-danger-solid">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURATION FACILEMENT MODIFIABLE
+       ========================================================================== */
+    const APP_CONFIG = {
+      creatorName: "Ilyes Gaoua",
+      githubUrl: "https://github.com/ilyesgaoua/Kabyle-francais-B1",
+      appVersion: "1.0 - Open Source"
+    };
+
+    /* ==========================================================================
+       GÉNÉRATION DE L'ICÔNE D'ACCUEIL iOS / ANDROID (CANVAS DATA URL)
+       ========================================================================== */
+    function generatePwaIcons() {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, "#f59e0b");
+        grad.addColorStop(1, "#ea580c");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 96px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("ⵣ", 90, 94);
+
+        const dataUrl = canvas.toDataURL("image/png");
+        const appleLink = document.getElementById("appleTouchIcon");
+        const favLink = document.getElementById("faviconIcon");
+        if (appleLink) appleLink.href = dataUrl;
+        if (favLink) favLink.href = dataUrl;
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       LEXIQUE COMPLET B1 FRANÇAIS → KABYLE (~1 000 MOTS EN 15 CATÉGORIES)
+       Format compact : "fr:kab|fr:kab" par catégorie
+       ========================================================================== */
+    const RAW_LEXICON = {
+      "1. Salutations & Politesse": "bonjour:azul|bonsoir:tameddit igerrzen|bonne nuit:iḍ ameggaz|au revoir:ar tufat|à bientôt:ar tikelt nniḍen|salut:azul fell-ak|bienvenue:ansuf yis-k|merci:tanemmirt|merci beaucoup:tanemmirt tameqqrant|de rien:ulaš aɣilif|s'il vous plaît:ma ulac aɣilif|pardon / excuse-moi:suref-iyi|comment ça va ?:amek tettiliḍ ?|ça va bien:aql-i bxiṛ|et toi ?:keččini ?|enchanté:ferḥeɣ s tmusni-k|quel est ton nom ?:d acu-t yisem-ik ?|je m'appelle...:isem-iw...|d'où viens-tu ?:ansi i d-tusiḍ ?|je viens de...:usiɣ-d seg...|félicitations:ayuz / mabruk|bon courage:afud igerrzen|bonne chance:zzher igerrzen|santé / à la tienne:ṣṣaḥa|bon appétit:čč s ṣṣaḥa|d'accord:ih / yelha|oui:ih|non:ala|peut-être:ahat|bien sûr:bla ccekk|avec plaisir:s lferḥ|je ne comprends pas:ur fhimeɣ ara|répète s'il te plaît:ɛawed-d ma ulac aɣilif|parle doucement:meslay s leɛqel|qu'est-ce que ça veut dire ?:d acu i d lmeɛna-s ?|je ne sais pas:ur ẓriɣ ara|c'est vrai:d tidet|c'est faux:d lekdeb|attention !:ḥader !|au secours !:ɛiwnet-iyi !|quel âge as-tu ?:acḥal di leɛmer-ik ?|j'ai vingt ans:sɛiɣ ɛecrin n yiseggasen|où habites-tu ?:anda i tzedɣeḍ ?|j'habite à...:zedɣeɣ di...|que fais-tu ?:d acu i txeddmeḍ ?|à demain:ar azekka|bonne journée:ass igerrzen|sois le bienvenu:mrehba yis-k|je te remercie:snemmireɣ-k|sans problème:ulac uɣilif|à tout à l'heure:ar tura|bon voyage:abrid n sslama|bon rétablissement:cchfa s lɛejlan|toutes mes condoléances:lbaraka deg yixef-ik|joyeux anniversaire:amulli ameggaz|bonne année:aseggas ameggaz|je t'en prie:t txil-k|s'il te plaît (homme):txil-k|s'il te plaît (femme):txil-m|tu me manques:ceḍhaɣ-k",
+      "2. Pronoms, Temps & Repères": "je / moi:nekk|tu / toi (m):kečč|tu / toi (f):kemm|il / lui:netta|elle:nettat|nous:nekni|vous (m):kunwi|vous (f):kunnemti|ils / eux:nutni|elles:nutenti|ce / ceci:wagi|celle-ci:tagi|cela:wayen-nni|qui:wi / anwa|quoi / que:d acu|où:anda|quand:melmi|comment:amek|pourquoi:ayɣer|combien:acḥal|aujourd'hui:ass-a|hier:iḍelli|avant-hier:send iḍelli|demain:azekka|après-demain:seld azekka|maintenant:tura|tout de suite:imir-a|bientôt:qrib|tard:ɛeṭṭel|tôt:zik|toujours:dimma / lebda|jamais:werǧin|souvent:s waṭas|parfois:tikwal|rarement:s drus|déjà:yakan|encore:mazal|matin:ṣṣbeḥ|midi:ṭṭhur|après-midi:tameddit|soir:tameddit / iḍ|nuit:iḍ|minuit:tṭnaṣ n yiḍ|jour:ass|semaine:ddurt|mois:aggur|année:aseggas|siècle:lqern|heure:ssaɛa|minute:ddqiqa|seconde:tasint|lundi:letnayen|mardi:ttlata|mercredi:larebɛa|jeudi:lexmis|vendredi:lǧemɛa|samedi:ssebt|dimanche:lḥedd|printemps:tafsut|été:anebdu|automne:amwan|hiver:tagrest",
+      "3. Famille & Relations": "famille:tawacult|parents:imawlan|père:baba|mère:yemma|enfant:aqcic / agrud|enfants:arrac / igerdan|fils:mmi|fille:yelli|frère:gma|sœur:weltma|frères:atmaten|sœurs:tiysetmatin|grand-père:jeddi|grand-mère:jida / setti|petit-fils:mmi-s n mmi|petite-fille:yelli-s n mmi|oncle paternel:ɛemmi|oncle maternel:xali|tante paternelle:ɛemmti|tante maternelle:xalti|cousin:mmi-s n ɛemmi|cousine:yelli-s n ɛemmi|neveu:mmi-s n gma|nièce:yelli-s n gma|mari:argaz|femme / épouse:tameṭṭut|fiancé:axḍib|fiancée:taxḍibt|mariage:zzwaǧ / tameɣra|fiançailles:axḍab|divorce:berru|veuf:aǧǧal|veuve:taǧǧalt|orphelin:agujil|ami:amdakkel|amie:tamdakkelt|amis:imdukkal|voisin:lǧar|voisine:talǧart|invité:inebgi|invités:inebgawen|homme:argaz|femme:tameṭṭut|jeune homme:ilemẓi|jeune fille:tilemẓit|bébé:llufan|adulte:ameqqran|vieillard:amɣar|vieille femme:tamɣart|jumeaux:akniwen|belle-mère:tameṭṭut n baba / tamɣart|beau-père:amɣar|gendre:aḍeggwal|bru / belle-fille:tislit|marié:asli|naissance:talalit|baptême / fête:tameɣra|amour:tayri|amitié:tadukli|respect:lqader",
+      "4. Corps humain & Santé": "corps:lǧetta|tête:aqerruy|cheveux:acebbub|visage:udem|front:anyir|œil:tiṭ|yeux:allen|sourcil:timmi|cil:irgel|oreille:ameẓẓuɣ|nez:tinzert|bouche:imi|lèvre:acenfir|dent:tuɣmest|dents:tuɣmas|langue:iles|menton:tamart|joue:aḥenkuk|cou:amgerḍ|gorge:agerjum|épaule:tayett|bras:iɣil|coude:tiɣmert|main:afus|doigt:aḍad|ongle:iccer|poitrine:idmaren|cœur:ul|dos:aɛrur|ventre:aɛebbuḍ|taille:ammas|jambe:aḍar|genou:afud|pied:aḍar|talon:agurz|peau:aglim|os:iɣes|sang:idammen|muscle:aksul|cerveau:allaɣ|poumon:turin|estomac:iliwi|foie:tasa|rein:tigeẓẓelt|santé:ṣṣaḥa|maladie:aṭṭan|malade:amuḍin|douleur:lqerḥ|fièvre:tawla|rhume:aḥnucceḍ|toux:tusut|blessure:ljerḥ|médicament:ddwa|médecin:ṭṭbib|infirmier:afremli|hôpital:sbiṭar|pharmacie:tafarmasit|ordonnance:tawriqt n ddwa|piqûre:tisegnit|opération:amezruy / lɛamaliya|guérison:cchfa|fatigue:ɛeggu|sommeil:iḍes|respiration:nnefs|larme:imeṭṭi|sueur:tidit",
+      "5. Maison & Objets du quotidien": "maison:axxam|appartement:lbaṭima|chambre:taxxamt|salon:taqaɛet|cuisine:takuzint|salle de bain:axxam n tarda|toilettes:bit lma|toit:sqef|mur:aḥiḍ|sol:lqaɛa|plafond:ssqef|porte:tawwurt|fenêtre:ṭṭaq|escalier:isunan|balcon:abalkun|jardin:tibḥirt|cour:afrag|clé:tasarut|serrure:aqefla|table:ṭṭabla|chaise:akersi|fauteuil:afutuy|canapé:akanapi|lit:ameṭreḥ / usu|oreiller:tasumta|couverture:taduli|drap:iẓar|armoire:lmariw|miroir:lemri|lampe:taftilt / llampa|lumière:tafat|électricité:trisiti|eau:aman|gaz:lgaz|chauffage:aḥamu|télévision:tilibizyu|téléphone:tilifun|ordinateur:aselkim|horloge:ssaɛa|tapis:taẓerbit|rideau:aridu|assiette:ṭṭebsi|verre:lkas|tasse:afendjal|cuillère:taɣenǧawt|fourchette:tafurciṭ|couteau:ajenwi|marmite:tasilt|poêle:ameqla|bouteille:taqerɛet|balai:imeṣleḥ|savon:ṣṣabun|serviette:tafḍiḥt|brosse à dents:tasennant n tuɣmas|peigne:amceṭ|sac:aqrab|parapluie:asiwan|lunettes:nnwaḍer|montre:ssaɛa n ufus|vêtements:llebsa|chaussures:isebbaḍen",
+      "6. Nourriture & Boissons": "nourriture:učči / lmakla|pain:aɣrum|galette traditionnelle:aɣrum aquran / kesra|couscous:seksu|semoule:awren|farine:lfarina|viande:aksil / aksum|poulet:ayaziḍ|poisson:aslem|œuf:tamellalt|œufs:timellalin|lait:ayefki|petit-lait:iɣi|beurre:udi|fromage:aguglu|huile:zzit|huile d'olive:zzit uzemmur|olives:azemmur|sel:lemleḥ|sucre:ssker|miel:tament|poivre:ifelfel aberkan|épices:leɛṭur|légumes:lxedra|pomme de terre:baṭaṭa|tomate:ṭumaṭic|oignon:lebṣel|ail:tiskert|carotte:zrudiyya|courgette:taxsayt|poivron:ifelfel|piment:ifelfel aqerḥan|pois chiches:lḥemmeẓ|lentilles:leɛdes|haricots:llubya|salade:cclaḍa|fruits:lfakya|pomme:tatteffaḥt|orange:ččina|banane:lbanan|raisin:tiẓurin|figue:tazart|figue de Barbarie:akermus|datte:ttmer|grenade:arremman|pastèque:ddellaɛ|melon:afeqqus|citron:lqares|amande:lluz|noix:lǧuz|eau:aman|café:lqahwa|thé:atay|jus:lǧi|soupe:ccurba|gâteau:lgaṭu|déjeuner:imekli|dîner:imensi|petit-déjeuner:lefṭur|faim:laẓ|soif:fad",
+      "7. Nature, Animaux & Météo": "nature:agama|terre:akal|ciel:igenni|soleil:iṭij|lune:ayyur|étoile:itri|étoiles:itran|nuage:asigna|pluie:ageffur / lehwa|neige:adfel|vent:aḍu|orage:rreɛud|éclair:lebṛeq|brouillard:agu|chaleur:aḥamu|froid:asemmaḍ|mer:ilel / lebḥer|rivière:asif|source:tala|lac:agelmim|montagne:adrar|colline:taɣalt|vallée:iɣzer|forêt:tiẓgi|arbre:aseklu|feuille:ifer|fleur:ajeǧǧig|herbe:aḥcic|pierre:aẓru|sable:ijdi|feu:times|fumée:abbu|animal:aɣersiw|chien:aqjun|chat:amcic|cheval:aɛudiw|âne:aɣyul|mulet:aserdun|vache:tafunast|taureau:azger|mouton:ikerri|brebis:tixsi|chèvre:taɣaṭ|coq:ayaziḍ|poule:tayaziḍt|oiseau:afrux|aigle:igider|pigeon:itbir|abeille:tizizwit|fourmi:taweṭṭuft|mouche:izi|moustique:tizizwit n yiḍ / namus|serpent:azrem|tortue:ifker|lièvre / lapin:awtul|renard:abareɣ|chacal:uccen|sanglier:ilef|singe:ibki|poisson:aslem|grenouille:amqerqur",
+      "8. Ville, Transports & Lieux": "ville:tamdint|village:taddart|quartier:lḥuma|rue:azniq|route:abrid|place:amraḥ|marché:ssuq|magasin:taḥanut|supermarché:asupermarci|boulangerie:takuzint n uɣrum|boucherie:taḥanut n uksum|restaurant:asečču|café (lieu):lqahwa|hôtel:asensu|banque:lbanka|poste:lbusta|école:aɣerbaz|université:tasdawit|bibliothèque:tamkarḍit|mosquée:lǧameɛ|mairie:lbaladiyya|commissariat:lkumisarya|gare:laɣar|aéroport:anafag|port:lmersa|pont:tiqenṭert|carrefour:amseqqi n yiberdan|feu rouge:taftilt tazeggaɣt|trottoir:aṭruṭwar|voiture:ṭṭumubil / takerrust|bus:lbis|train:ttrin|avion:tamesrifegt|bateau:lbabur|vélo:abisklit|moto:amutu|taxi:aṭaksi|camion:akamyun|chauffeur:acifur|passager:amesni|billet:atiki|passeport:apaspur|valise:abaliz|carte / plan:takarḍa|droite:ayeffus|gauche:azelmaḍ|tout droit:srid|près:qrib|loin:ibɛed|devant:zdat|derrière:deffir|à côté:ɣer tama|dedans:daxel|dehors:berra|en haut:ufella|en bas:wadda|ici:da|là-bas:dihin",
+      "9. Travail, École & Société": "travail:axeddim / amahil|métier:ṣṣenɛa|employé:axeddam|patron:amɛellem|collègue:amdakkel n uxeddim|salaire:lexlaṣ|argent:idrimen|prix:ssuma|cher:ɣlay|pas cher:rxis|gratuit:baṭel|acheter:aɣ|vendre:zenz|payer:xelleṣ|compte:leḥsab|bureau:lbiru|réunion:timlilit|projet:asenfar|entreprise:takebbanit|usine:luzin|agriculture:tafellaḥt|paysan:afellaḥ|artisan:aḥrayfi|commerçant:atajer|enseignant:aselmad|professeur:aprufisur|élève:anelmad|étudiant:anelmad n tesdawit|étude:taɣuri|leçon:tamsirt|livre:adlis|cahier:akayad / alug|stylo:imru|crayon:akriyun|page:asebter|examen:akayad|diplôme:adiblum|savoir / science:tamusni|langue:tutlayt|mot:awal|phrase:tafyirt|question:asteqsi|réponse:tiririt|histoire:amezruy|culture:idles|tradition:ansay|loi:lqanun|droit:azref|devoir:lwajeb|liberté:tilelli|paix:talwit|guerre:ṭṭrad|société:timetti|peuple:agduḍ|pays:tamurt|monde:amaḍal",
+      "10. Émotions, Qualités & Défauts": "joie / bonheur:lferḥ|tristesse:leḥzen|colère:zzɛaf|peur:tugdi|espoir:asirem|surprise:lwehma|honte:leḥya|fierté:zzux / nnif|courage:tirrugza|patience:ṣṣber|calme:lehna|fatigue:ɛeggu|ennui:lxiq|douleur:lqerḥ|plaisir:lbenna|heureux:yefreḥ|triste:yeḥzen|fâché:yezɛef|effrayé:yugad|fatigué:yeɛya|malade:yuḍen|fort:ijehd|faible:yeḍɛef|grand:ameqqran|petit:ameẓyan|long:aɣezfan|court:awezlan|large:wessiɛ|étroit:ḍeyyeq|lourd:ẓẓay|léger:fsus|rapide:iɣseb / arured|lent:aẓayan|nouveau:ajdid|ancien / vieux:aqdim|beau:icebḥen / zzin|laid:diri-t|propre:izeddigen|sale:yumsen|bon:yelhan|mauvais:diri|facile:isehlen|difficile:iweɛren|plein:yeččur|vide:yexla|chaud:yeḥman|froid:yesmeḍen|sec:yekkawen|mouillé:yebzeg|dur:yeqquren|mou:yelweɣen|doux:aḥnin|gentil:aḥnin / yelhan|méchant:amcum|intelligent:uḥric|courageux:argaz / afḥul|paresseux:ameɛgaz|généreux:akrim|avare:amecḥaḥ|honnête:aḥeqqi|menteur:akeddab",
+      "11. Couleurs, Nombres & Quantités": "blanc:amellal|noir:aberkan|rouge:azeggaɣ|bleu:azegzaw / anili|vert:azegzaw|jaune:awraɣ|orange:aččinawi|gris:aɣiɣdi|marron:aqehwi|rose:axuxi|violet:amidadi|clair:ifeǧǧeǧen|foncé:aberkan|zéro:ilem / ṣifer|un:yiwen|une:yiwet|deux:sin / snat|trois:tlata / kraḍ|quatre:rebɛa / kuẓ|cinq:xemsa / semmus|six:setta / sdis|sept:sebɛa / ṣa|huit:tmanya / tam|neuf:tesɛa / tẓa|dix:ɛecra / mraw|onze:ḥdac|douze:tṭnac|treize:tleṭṭac|quatorze:rbeɛṭac|quinze:xemseṭac|seize:seṭṭac|dix-sept:sbeɛṭac|dix-huit:tmenṭac|dix-neuf:tseɛṭac|vingt:ɛecrin|trente:tlatin|quarante:rebɛin|cinquante:xemsin|soixante:settin|soixante-dix:sebɛin|quatre-vingts:tmanin|quatre-vingt-dix:tesɛin|cent:miyya / timiḍi|mille:alef / agim|million:amelyun|premier:amezwaru|dernier:aneggaru|moitié:azgen|quart:rbeɛ|beaucoup:aṭas|peu:drus|trop:bezzaf|assez:barakat / iqedd|tout:akk / kullec|rien:ulac / walu|quelque chose:kra|personne:yiwen|chaque:yal|plus:ugar|moins:qell",
+      "12. Verbes d'action (Partie 1)": "être:ili|avoir:sɛu|faire:eg / xdem|aller:ruḥ|venir:as-d|partir:ruḥ / ffeɣ|entrer:ekcem|sortir:ffeɣ|monter:ali|descendre:ṣubb|marcher:elḥu|courir:azzel|sauter:neggaz|tomber:eɣli|s'asseoir:qqim|se lever:ekker|dormir:eṭṭes|se réveiller:aki|manger:ečč|boire:sew|cuisiner:seww|préparer:heggi|donner:efk|prendre:awey / ṭṭef|mettre:err / sers|enlever:ekkes|ouvrir:eldi|fermer:emdel / qfel|pousser:demmer|tirer:jebbed|porter:erfed|apporter:awi-d|emporter:awi|envoyer:azen|recevoir:ṭṭef / qbel|chercher:nadi|trouver:af|perdre:sruḥ|garder:ḥrez|jeter:ḍegger|casser:erẓ|réparer:ṣeggem|nettoyer:sizdeg|laver:sired|sécher:sskiw|couper:egzem|coudre:xiḍ|construire:ebnu|détruire:hud|allumer:ceɛɛel|éteindre:sexsi|commencer:ebdu|finir:kfu / fakk|continuer:kemmel|arrêter:ḥbes|attendre:erǧu|aider:ɛiwen|protéger:ḥud|sauver:sellek|suivre:ḍfer",
+      "13. Verbes de pensée & communication": "parler:meslay|dire:ini|raconter:ḥku|demander:steqsi / ḍleb|répondre:err-d|appeler:siwel|crier:ɛeggeḍ|chuchoter:meslay s leɛqel|écouter:sel / ḥess|entendre:sel|voir:wali / ẓer|regarder:muqel|montrer:sken|cacher:effer|lire:ɣer|écrire:aru|dessiner:sunɣ|compter:eḥseb|calculer:ḥseb|penser:xemmem|croire:amen|savoir:issin|connaître:issin|comprendre:efhem|apprendre:lemd|enseigner:sselmed|étudier:ɣer|se souvenir:ecfu|oublier:ettu|choisir:extir|décider:qerrer|vouloir:bɣu|pouvoir:izmir|devoir:laq|falloir:laq|aimer:ḥemmel|adorer:ɛceq|détester:ekreh|préférer:fren|espérer:sirem|craindre:agwad|pleurer:ru|rire:ḍṣ|sourire:ecmumeḥ|chanter:ecnu|danser:ecḍeḥ|jouer:urar|gagner:rebḥ|perdre (un jeu):xser|essayer:ɛreḍ|réussir:rebḥ / nǧeḥ|échouer:xser|changer:beddel|devenir:uɣal|rester:qqim|vivre:idir|mourir:emmet|naître:lal|grandir:imɣur|voyager:safer",
+      "14. Connecteurs & Expressions B1": "et:d / akked|ou:neɣ|mais:maca / lameɛna|donc / alors:ihi|car / parce que:acku / axaṭer|puisque:imi|si:ma|quand / lorsque:mi / asmi|pendant que:degmi|avant que:uqbel ad|après que:seld mi|pour / afin de:akken ad|sans:bla / war|avec:s / akked|chez:ɣer|vers:ɣer|depuis:segmi|jusqu'à:alamma|malgré:ɣas akken|bien que:ɣas|cependant:lameɛna|en effet:s tidet|par exemple:amedya|c'est-à-dire:yeɛni|en fait:di tilawt|d'abord:tamezwarut|ensuite:syin akkin|enfin:taggara|en résumé:s tewzel|à mon avis:ɣef wakken walaɣ|je pense que:xemmeɣ belli|je suis sûr que:ẓriɣ s tidet belli|il est possible que:yella wamek|il est nécessaire de:ilaq ad|ça dépend:ɛlaḥsab|peu importe:ur yelli wugur|tant mieux:lfayda|tant pis:xas ulamma|à cause de:s sebba n|grâce à:s lفضل n / s tallelt n|au lieu de:deg umkan n|en plus:rnu ɣef waya|autrement dit:s wawal nniḍen|tout à fait:akken ma yella|pas du tout:mačči akk|à peu près:azal n|en général:s umata|en particulier:ladɣa|surtout:abeɛda|seulement:kan",
+      "15. Vie moderne, Culture & Nature": "internet:internet|téléphone portable:tilifun ufus|message:izen|photo:tawlaft|vidéo:abidyu|musique:aẓawan|chanson:tizlit|poésie:tamedyazt|conte:tamacahut|fête:tameɣra|festival:tafaska|musée:asalay|théâtre:amezgun|cinéma:ssinima|sport:addal|football:ddabex uḍar|équipe:tarbaɛt|match:timlilit n waddal|entraîneur:asleɣmay|champion:alɣuɣ|environnement:tawennaḍt|pollution:ameslux|recyclage:alluɣ|énergie:taẓwert|soleil (énergie):taẓwert n yiṭij|eau potable:aman n tissit|sécheresse:taɣert|incendie:times n tẓegwa|forêt protégée:tiẓgi yettwaḥerzen|montagne du Djurdjura:adrar n Ǧerǧer|Kabylie:Tamurt n Leqbayel|langue amazighe:Tamaziɣt|alphabet tifinagh:Tifinagh|drapeau:anay|identité:timagit|solidarité (entraide):tiwizi|assemblée du village:tajmaɛt|olivier:tazemmurt|figuier:tameɣrust|figuier de Barbarie:takermust|poterie:ideqqi|tissage:aẓeṭṭa|bijou en argent:lfeṭṭa|robe kabyle:taqendurt n leqbayel|burnous:abernus|couscoussier:taseksut|moulin à huile:lemɛinṣra|hospitalité:annuf / lqader n yinebgi|sagesse:tamusni / leɛqel|avenir:imal"
+    };
+
+    /* ==========================================================================
+       PARSING DU LEXIQUE COMPACT (~1 000 CARTES)
+       ========================================================================== */
+    const DEFAULT_DECK = [];
+    Object.entries(RAW_LEXICON).forEach(([category, packed]) => {
+      const entries = packed.split("|");
+      entries.forEach((entry) => {
+        const sepIdx = entry.indexOf(":");
+        if (sepIdx > 0) {
+          const fr = entry.slice(0, sepIdx).trim();
+          const kab = entry.slice(sepIdx + 1).trim();
+          if (fr && kab) {
+            DEFAULT_DECK.push({
+              id: DEFAULT_DECK.length + 1,
+              category: category,
+              fr: fr,
+              kab: kab
+            });
+          }
+        }
+      });
+    });
+
+    /* ==========================================================================
+       ÉTAT DE L'APPLICATION & STOCKAGE LOCAL SÉCURISÉ
+       ========================================================================== */
+    const STORAGE_KEY_MASTERED = "kabyle_b1_mastered_v2";
+    const STORAGE_KEY_FAVORITES = "kabyle_b1_favorites_v2";
+    const STORAGE_KEY_DIR = "kabyle_b1_direction_v2";
+
+    let masteredIds = new Set();
+    let favoriteIds = new Set();
+    let direction = "fr-kab";
+    let selectedCategory = "ALL";
+    let sessionSize = "all";
+    let searchQuery = "";
+    let studyFavoritesOnly = false;
+    let queue = [];
+    let isFlipped = false;
+
+    function loadStorage() {
+      try {
+        const savedMastered = localStorage.getItem(STORAGE_KEY_MASTERED);
+        if (savedMastered) masteredIds = new Set(JSON.parse(savedMastered));
+
+        const savedFavs = localStorage.getItem(STORAGE_KEY_FAVORITES);
+        if (savedFavs) favoriteIds = new Set(JSON.parse(savedFavs));
+
+        const savedDir = localStorage.getItem(STORAGE_KEY_DIR);
+        if (savedDir === "kab-fr" || savedDir === "fr-kab") direction = savedDir;
+      } catch (e) {}
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify([...masteredIds]));
+        localStorage.setItem(STORAGE_KEY_FAVORITES, JSON.stringify([...favoriteIds]));
+        localStorage.setItem(STORAGE_KEY_DIR, direction);
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       UTILITAIRES & GESTION DE LA FILE DE RÉVISION
+       ========================================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getFilteredBasePool() {
+      let pool = DEFAULT_DECK;
+
+      if (studyFavoritesOnly) {
+        pool = pool.filter(c => favoriteIds.has(c.id));
+      } else if (selectedCategory !== "ALL") {
+        pool = pool.filter(c => c.category === selectedCategory);
+      }
+
+      if (searchQuery.trim() !== "") {
+        const q = searchQuery.trim().toLowerCase();
+        pool = pool.filter(c =>
+          c.fr.toLowerCase().includes(q) ||
+          c.kab.toLowerCase().includes(q)
+        );
+      }
+
+      return pool;
+    }
+
+    function rebuildQueue(forceResetUnmastered = false) {
+      const pool = getFilteredBasePool();
+
+      if (forceResetUnmastered) {
+        pool.forEach(c => masteredIds.delete(c.id));
+        saveStorage();
+      }
+
+      let unmastered = searchQuery.trim() !== ""
+        ? pool
+        : pool.filter(c => !masteredIds.has(c.id));
+
+      if (sessionSize !== "all" && searchQuery.trim() === "") {
+        const limit = parseInt(sessionSize, 10);
+        if (!isNaN(limit) && unmastered.length > limit) {
+          unmastered = unmastered.slice(0, limit);
+        }
+      }
+
+      queue = unmastered;
+      isFlipped = false;
+      renderAll();
+    }
+
+    /* ==========================================================================
+       RENDU DE L'INTERFACE
+       ========================================================================== */
+    function populateCategories() {
+      const select = document.getElementById("categorySelect");
+      const categories = [...new Set(DEFAULT_DECK.map(c => c.category))];
+      select.innerHTML = `<option value="ALL">Toutes (${DEFAULT_DECK.length})</option>`;
+      categories.forEach(cat => {
+        const count = DEFAULT_DECK.filter(c => c.category === cat).length;
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${cat} (${count})`;
+        select.appendChild(opt);
+      });
+      select.value = selectedCategory;
+    }
+
+    function updateDirectionUI() {
+      const label = document.getElementById("directionLabel");
+      const btnText = document.getElementById("btnDirectionText");
+      if (direction === "fr-kab") {
+        label.textContent = "Français → Kabyle (Taqbaylit)";
+        btnText.textContent = "FR → KAB";
+      } else {
+        label.textContent = "Kabyle (Taqbaylit) → Français";
+        btnText.textContent = "KAB → FR";
+      }
+    }
+
+    function updateStarButtons(cardId) {
+      const isFav = favoriteIds.has(cardId);
+      const btnFront = document.getElementById("btnStarFront");
+      const btnBack = document.getElementById("btnStarBack");
+
+      [btnFront, btnBack].forEach(btn => {
+        if (!btn) return;
+        btn.textContent = isFav ? "★" : "☆";
+        btn.classList.toggle("is-fav", isFav);
+        btn.setAttribute("aria-pressed", isFav ? "true" : "false");
+      });
+    }
+
+    function updateFavoritesBadgesAndList() {
+      const count = favoriteIds.size;
+      const navBadge = document.getElementById("navFavBadge");
+      const pageCount = document.getElementById("favPageCount");
+      const studyBtn = document.getElementById("btnStudyFavorites");
+      const listContainer = document.getElementById("favoritesListContainer");
+
+      pageCount.textContent = count;
+      studyBtn.disabled = count === 0;
+
+      if (count > 0) {
+        navBadge.textContent = count;
+        navBadge.classList.remove("hidden");
+      } else {
+        navBadge.classList.add("hidden");
+      }
+
+      if (count === 0) {
+        listContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-star">☆</div>
+            <p style="font-weight: 700; color: var(--text-main); margin-bottom: 0.25rem;">Aucun mot favori pour le moment</p>
+            <p style="font-size: 0.8rem;">Appuyez sur l'étoile <strong>☆</strong> en haut à droite d'une carte pour l'ajouter ici.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const favCards = DEFAULT_DECK.filter(c => favoriteIds.has(c.id));
+      listContainer.innerHTML = favCards.map(card => `
+        <div class="fav-item">
+          <div class="fav-words">
+            <div class="fav-fr">${escapeHtml(card.fr)}</div>
+            <div class="fav-kab">${escapeHtml(card.kab)}</div>
+            <span class="fav-cat-tag">${escapeHtml(card.category)}</span>
+          </div>
+          <button type="button" class="btn-remove-fav" data-remove-fav="${card.id}" title="Retirer des favoris" aria-label="Retirer des favoris">
+            ✕
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      const pool = getFilteredBasePool();
+      const totalInPool = pool.length;
+      const masteredInPool = pool.filter(c => masteredIds.has(c.id)).length;
+      const pct = totalInPool > 0 ? Math.round((masteredInPool / totalInPool) * 100) : 0;
+
+      document.getElementById("statMastered").textContent = masteredInPool;
+      document.getElementById("statTotal").textContent = `/ ${totalInPool}`;
+      document.getElementById("statRemaining").textContent = queue.length;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const favBanner = document.getElementById("favModeBanner");
+      favBanner.classList.toggle("hidden", !studyFavoritesOnly);
+
+      updateDirectionUI();
+      updateFavoritesBadgesAndList();
+
+      const cardStage = document.getElementById("cardStage");
+      const completedScreen = document.getElementById("completedScreen");
+      const cardInner = document.getElementById("cardInner");
+      const flipPromptBar = document.getElementById("flipPromptBar");
+      const ratingBar = document.getElementById("ratingBar");
+
+      if (queue.length === 0) {
+        cardStage.classList.add("hidden");
+        completedScreen.classList.remove("hidden");
+
+        const msg = document.getElementById("completedMessage");
+        if (searchQuery.trim() !== "") {
+          msg.textContent = `Aucun mot ne correspond à « ${searchQuery} ».`;
+        } else if (studyFavoritesOnly) {
+          msg.textContent = "Vous avez terminé la révision de tous vos mots favoris !";
+        } else {
+          msg.textContent = `Toutes les cartes de cette sélection (${totalInPool} mots) ont été validées.`;
+        }
+        return;
+      }
+
+      cardStage.classList.remove("hidden");
+      completedScreen.classList.add("hidden");
+
+      const currentCard = queue[0];
+      const promptText = direction === "fr-kab" ? currentCard.fr : currentCard.kab;
+      const answerText = direction === "fr-kab" ? currentCard.kab : currentCard.fr;
+
+      document.getElementById("frontLangBadge").textContent = direction === "fr-kab" ? "Français" : "Kabyle";
+      document.getElementById("backLangBadge").textContent = direction === "fr-kab" ? "Kabyle" : "Français";
+      document.getElementById("frontCategoryBadge").textContent = currentCard.category;
+      document.getElementById("frontWord").textContent = promptText;
+      document.getElementById("backWord").textContent = answerText;
+      document.getElementById("backPromptReminder").textContent = promptText;
+
+      updateStarButtons(currentCard.id);
+
+      if (isFlipped) {
+        cardInner.classList.add("is-flipped");
+        flipPromptBar.classList.add("hidden");
+        ratingBar.classList.remove("hidden");
+      } else {
+        cardInner.classList.remove("is-flipped");
+        flipPromptBar.classList.remove("hidden");
+        ratingBar.classList.add("hidden");
+      }
+    }
+
+    /* ==========================================================================
+       INTERACTIONS : RETOURNEMENT, ÉVALUATION, FAVORIS & NAVIGATION
+       ========================================================================== */
+    function flipCard() {
+      if (queue.length === 0) return;
+      isFlipped = !isFlipped;
+      renderAll();
+    }
+
+    function rateCurrentCard(rating) {
+      if (queue.length === 0) return;
+      const current = queue.shift();
+
+      if (rating === "good") {
+        masteredIds.add(current.id);
+        saveStorage();
+      } else if (rating === "again") {
+        const insertIdx = Math.min(2, queue.length);
+        queue.splice(insertIdx, 0, current);
+      } else if (rating === "hard") {
+        const insertIdx = Math.min(5, queue.length);
+        queue.splice(insertIdx, 0, current);
+      }
+
+      isFlipped = false;
+      renderAll();
+    }
+
+    function toggleFavoriteCurrentCard(e) {
+      if (e) e.stopPropagation();
+      if (queue.length === 0) return;
+      const current = queue[0];
+      if (favoriteIds.has(current.id)) {
+        favoriteIds.delete(current.id);
+      } else {
+        favoriteIds.add(current.id);
+      }
+      saveStorage();
+      updateStarButtons(current.id);
+      updateFavoritesBadgesAndList();
+    }
+
+    function switchTab(tabName) {
+      const views = {
+        favorites: document.getElementById("viewFavorites"),
+        cards: document.getElementById("viewCards"),
+        install: document.getElementById("viewInstall"),
+        info: document.getElementById("viewInfo")
+      };
+
+      const buttons = {
+        favorites: document.getElementById("tabBtnFavorites"),
+        cards: document.getElementById("tabBtnCards"),
+        install: document.getElementById("tabBtnInstall"),
+        info: document.getElementById("tabBtnInfo")
+      };
+
+      Object.keys(views).forEach(key => {
+        if (views[key]) views[key].classList.toggle("hidden", key !== tabName);
+        if (buttons[key]) buttons[key].classList.toggle("active", key === tabName);
+      });
+
+      if (tabName === "favorites") {
+        updateFavoritesBadgesAndList();
+      }
+    }
+
+    /* ==========================================================================
+       INITIALISATION & ÉCOUTEURS D'ÉVÉNEMENTS
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      generatePwaIcons();
+
+      // Application de APP_CONFIG sur la page Infos
+      document.getElementById("infoCreatorBadge").textContent = `Créé par ${APP_CONFIG.creatorName}`;
+      document.getElementById("infoVersionText").textContent = `Version ${APP_CONFIG.appVersion}`;
+      const ghLink = document.getElementById("infoGithubLink");
+      if (ghLink) ghLink.href = APP_CONFIG.githubUrl;
+
+      loadStorage();
+      populateCategories();
+      rebuildQueue(false);
+
+      // Navigation basse (4 onglets)
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          switchTab(btn.getAttribute("data-tab"));
+        });
+      });
+
+      // Retournement de la carte
+      document.getElementById("flashcardContainer").addEventListener("click", flipCard);
+      document.getElementById("flashcardContainer").addEventListener("keydown", (e) => {
+        if (e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          flipCard();
+        }
+      });
+      document.getElementById("btnFlipCard").addEventListener("click", flipCard);
+
+      // Étoile favori (recto & verso)
+      document.getElementById("btnStarFront").addEventListener("click", toggleFavoriteCurrentCard);
+      document.getElementById("btnStarBack").addEventListener("click", toggleFavoriteCurrentCard);
+
+      // Auto-évaluation
+      document.querySelectorAll("[data-rating]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          rateCurrentCard(btn.getAttribute("data-rating"));
+        });
+      });
+
+      // Inverser FR <-> KAB
+      document.getElementById("btnToggleDirection").addEventListener("click", () => {
+        direction = direction === "fr-kab" ? "kab-fr" : "fr-kab";
+        saveStorage();
+        isFlipped = false;
+        renderAll();
+      });
+
+      // Sélecteur de catégorie
+      document.getElementById("categorySelect").addEventListener("change", (e) => {
+        studyFavoritesOnly = false;
+        selectedCategory = e.target.value;
+        rebuildQueue(false);
+      });
+
+      // Sélecteur taille de session
+      document.getElementById("sessionSizeSelect").addEventListener("change", (e) => {
+        sessionSize = e.target.value;
+        rebuildQueue(false);
+      });
+
+      // Mélanger
+      document.getElementById("btnShuffle").addEventListener("click", () => {
+        queue = shuffleArray(queue);
+        isFlipped = false;
+        renderAll();
+      });
+
+      // Recherche rapide
+      const searchInput = document.getElementById("searchInput");
+      const btnClearSearch = document.getElementById("btnClearSearch");
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        btnClearSearch.classList.toggle("hidden", searchQuery.trim() === "");
+        rebuildQueue(false);
+      });
+
+      btnClearSearch.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        btnClearSearch.classList.add("hidden");
+        rebuildQueue(false);
+      });
+
+      // Actions Favoris
+      document.getElementById("btnStudyFavorites").addEventListener("click", () => {
+        if (favoriteIds.size === 0) return;
+        studyFavoritesOnly = true;
+        searchQuery = "";
+        searchInput.value = "";
+        btnClearSearch.classList.add("hidden");
+        queue = DEFAULT_DECK.filter(c => favoriteIds.has(c.id));
+        isFlipped = false;
+        switchTab("cards");
+        renderAll();
+      });
+
+      document.getElementById("btnExitFavMode").addEventListener("click", () => {
+        studyFavoritesOnly = false;
+        rebuildQueue(false);
+      });
+
+      document.getElementById("favoritesListContainer").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-remove-fav]");
+        if (!btn) return;
+        const id = parseInt(btn.getAttribute("data-remove-fav"), 10);
+        favoriteIds.delete(id);
+        saveStorage();
+        if (studyFavoritesOnly) {
+          queue = queue.filter(c => c.id !== id);
+          if (favoriteIds.size === 0) studyFavoritesOnly = false;
+        }
+        renderAll();
+      });
+
+      // Écran fin de paquet
+      document.getElementById("btnPracticeAgainCategory").addEventListener("click", () => {
+        if (studyFavoritesOnly) {
+          queue = DEFAULT_DECK.filter(c => favoriteIds.has(c.id));
+          isFlipped = false;
+          renderAll();
+        } else {
+          rebuildQueue(true);
+        }
+      });
+
+      document.getElementById("btnSwitchAllCategories").addEventListener("click", () => {
+        studyFavoritesOnly = false;
+        selectedCategory = "ALL";
+        searchQuery = "";
+        searchInput.value = "";
+        btnClearSearch.classList.add("hidden");
+        document.getElementById("categorySelect").value = "ALL";
+        rebuildQueue(false);
+      });
+
+      // Onglets tutoriel iPhone / Android
+      const btnOsIos = document.getElementById("btnOsIos");
+      const btnOsAndroid = document.getElementById("btnOsAndroid");
+      const tutoIos = document.getElementById("tutoIos");
+      const tutoAndroid = document.getElementById("tutoAndroid");
+
+      btnOsIos.addEventListener("click", () => {
+        btnOsIos.classList.add("active");
+        btnOsAndroid.classList.remove("active");
+        tutoIos.classList.remove("hidden");
+        tutoAndroid.classList.add("hidden");
+      });
+
+      btnOsAndroid.addEventListener("click", () => {
+        btnOsAndroid.classList.add("active");
+        btnOsIos.classList.remove("active");
+        tutoAndroid.classList.remove("hidden");
+        tutoIos.classList.add("hidden");
+      });
+
+      // Modale de réinitialisation
+      const modal = document.getElementById("confirmModal");
+      document.getElementById("btnResetProgress").addEventListener("click", () => {
+        modal.classList.remove("hidden");
+      });
+      document.getElementById("btnCancelReset").addEventListener("click", () => {
+        modal.classList.add("hidden");
+      });
+      document.getElementById("btnConfirmReset").addEventListener("click", () => {
+        masteredIds.clear();
+        saveStorage();
+        modal.classList.add("hidden");
+        switchTab("cards");
+        rebuildQueue(false);
+      });
+    });
+  </script>
+</body>
+</html>
